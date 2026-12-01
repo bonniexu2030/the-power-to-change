@@ -102,9 +102,11 @@ document.getElementById('scene-title').textContent=data.title;
 document.getElementById('scene-place').textContent=data.date+' · '+data.place;
 function setPortrait(side,person,active){
  const img=document.getElementById('portrait-'+side),tag=document.getElementById('label-'+side);
- const src=window.PTCArtwork&&window.PTCArtwork.portraits&&window.PTCArtwork.portraits[person];
- img.hidden=tag.hidden=!src;
- if(src){img.src=src;img.alt='Illustrated portrait of '+(names[person]||person);tag.textContent=names[person]||person;img.classList.toggle('active',active);}
+ const src=active&&window.PTCArtwork&&window.PTCArtwork.portraits&&window.PTCArtwork.portraits[person];
+ img.hidden=!src;
+ tag.hidden=true;
+ if(src){img.src=src;img.alt='Illustrated portrait of '+(names[person]||person);}
+ img.classList.toggle('active',Boolean(src));
 }
 function draw(){
  const beat=data.beats[step],who=beat.who;
