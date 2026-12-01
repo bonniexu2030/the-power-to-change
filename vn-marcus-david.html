@@ -110,24 +110,14 @@ function setState(){
   $('dialogue').classList.toggle('is-hidden',narr);
   $('dialogue').classList.toggle('right',l.speaker==='david');
   $('speaker').textContent=portraitNames[l.speaker]||'';
-  // Characters only appear after their first line in the current exchange.
-  // A narrator line clears the stage entirely, so the floating note never
-  // overlaps a face. Previously introduced characters stay on opposite sides
-  // and dim when the other person speaks.
-  const appeared=new Set();
-  if(!narr){
-    for(let j=index;j>=0;j--){
-      if(lines[j].speaker==='narrator')break;
-      appeared.add(lines[j].speaker);
-    }
-  }
+  // Display only the speaking character; narration displays no portraits.
   for(const k of ['marcus','david']){
     const person=$(k),label=$(k[0]==='m'?'mlabel':'dlabel');
-    const shown=appeared.has(k),speaking=l.speaker===k;
-    person.classList.toggle('is-portrait-hidden',!shown);
-    label.classList.toggle('is-portrait-hidden',!shown);
+    const speaking=l.speaker===k;
+    person.classList.toggle('is-portrait-hidden',!speaking);
+    label.classList.add('is-portrait-hidden');
     person.classList.toggle('active',speaking);
-    label.classList.toggle('active',speaking);
+    label.classList.remove('active');
     person.style.opacity='';
   }
   const box=narr?$('narrated'):$('spoken');
