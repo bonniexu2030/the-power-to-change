@@ -43,12 +43,15 @@ background:radial-gradient(ellipse at center,#fff1dc13 10%,transparent 70%),line
  .quote{font-size:clamp(36px,8vw,48px)}
  .quote-auth{font-size:16px}
 }
-.footer{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;padding:13px 14px 5px}
+.footer{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center;padding:13px 14px 5px}
 button{background:#f9f0e5;color:#5b3b31;border:1px solid #b39079;border-radius:7px;padding:9px 15px;min-width:90px}
 button:hover{background:#fff9ef}
 .state{font:12px/1.4 Georgia,serif;color:#8e6d5d;min-width:145px;text-align:center}
 .progress{height:3px;background:#e4d1c4;max-width:360px;margin:8px auto 0;border-radius:5px;overflow:hidden}
 .progress-bar{height:100%;width:0;background:#a26756}
+.footer button[hidden]{display:none!important}
+#return-to-conclusion{background:#74483b;color:#fff6ea;border-color:#74483b;font-weight:600}
+#return-to-conclusion:hover{background:#633729}
 .notes{font-size:13px;color:#876d5e;text-align:center;margin:10px 10px 22px}
 .notes a{color:#765144}
 body.reduced .reveal{transition:none!important}
@@ -167,6 +170,7 @@ html.embedded .quote-source{font-size:12px}
  <button id="replay" type="button">↻ Replay</button>
  <button id="pause" type="button">Pause</button>
  <button id="skip" type="button">Skip to quote</button>
+ <button id="return-to-conclusion" type="button" hidden>← Return to conclusion</button>
  <span class="state" id="status" aria-live="polite">Writing the conclusion</span>
 </div>
 <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
@@ -305,6 +309,7 @@ const quote=document.getElementById('quote');
 const status=document.getElementById('status');
 const progress=document.getElementById('progressBar');
 const pauseButton=document.getElementById('pause');
+const returnButton=document.getElementById('return-to-conclusion');
 const lineSpans=Array.from(document.querySelectorAll('.reveal'));
 const duration=15.0; // quote holds for approximately five seconds at the end
 const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches||false;
@@ -332,6 +337,7 @@ function render(t){
  const glow=smooth(proportion(t,8.25,10.25));
  quote.style.textShadow='0 0 '+(glow*14)+'px rgba(255,239,197,'+(glow*.78)+'),0 0 '+(glow*29)+'px rgba(247,215,151,'+(glow*.38)+')';
  status.textContent=t<6.15?'Writing the conclusion':t<7.65?'The words fade':t<10.1?'The quotation appears':'The final quotation';
+ returnButton.hidden=t<9.7;
  progress.style.width=(100*t/duration)+'%';
 }
 function step(now){
@@ -345,6 +351,11 @@ function step(now){
 function stop(){running=false;cancelAnimationFrame(raf);previous=null;}
 function play(){stop();if(elapsed>=duration)elapsed=0;running=true;pauseButton.textContent='Pause';raf=requestAnimationFrame(step);}
 function replay(){elapsed=0;render(0);if(reduced){stop();return;}play();}
+returnButton.addEventListener('click',()=>{
+ stop();
+ if(window.parent!==window){window.parent.postMessage({type:'power-to-change-poetic-return'},window.location.origin);}
+ else window.location.href='game.html';
+});
 document.getElementById('replay').addEventListener('click',replay);
 pauseButton.addEventListener('click',()=>{
  if(reduced){elapsed=duration;render(elapsed);return;}
