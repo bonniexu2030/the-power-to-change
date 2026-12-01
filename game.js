@@ -1133,17 +1133,24 @@ function openPoeticFinalConclusion(){
  const frame=document.getElementById('poetic-final-frame');
  if(!dialog||!frame)return;
  frame.src='poetic-final.html?role='+encodeURIComponent(state.role)+
-   '&ending='+encodeURIComponent(id)+'&embed=1&v=20261201-finale-return-v1';
+   '&ending='+encodeURIComponent(id)+'&embed=1&v=20261201-finale-return-v2';
  dialog.showModal();
  document.getElementById('poetic-final-close').focus({preventScroll:true});
 }
 const poeticFinalDialog=document.getElementById('poetic-final-dialog');
 if(poeticFinalDialog){
- document.getElementById('poetic-final-close').addEventListener('click',()=>poeticFinalDialog.close());
+ // Return from the toolbar or final quotation to the original epilogue.
+ function returnToFinalConclusion(){
+  if(!poeticFinalDialog.open)return;
+  poeticFinalDialog.close();
+  const reopen=document.getElementById('open-poetic-conclusion');
+  if(reopen)reopen.focus({preventScroll:true});
+ }
+ document.getElementById('poetic-final-close').addEventListener('click',returnToFinalConclusion);
  window.addEventListener('message',event=>{
    const frame=document.getElementById('poetic-final-frame');
    if(event.origin!==window.location.origin||!frame||event.source!==frame.contentWindow)return;
-   if(event.data?.type==='power-to-change-poetic-return'&&poeticFinalDialog.open)poeticFinalDialog.close();
+   if(event.data?.type==='power-to-change-poetic-return')returnToFinalConclusion();
  });
  document.getElementById('poetic-final-other').addEventListener('click',()=>{
    poeticFinalDialog.close();
