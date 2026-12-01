@@ -231,7 +231,11 @@
 .character-switch[hidden]{display:none!important}
 .role-slot{display:flex;flex-direction:column;min-width:0;gap:0}
 .role-slot .role-card{width:100%;flex:1}
-.role-restart{display:block;width:100%;background:#e8dbc6;border:1px solid #b8aa90;border-top:0;color:#7d5142;padding:13px 12px;text-align:center;font:500 9px/1.5 var(--mono);letter-spacing:.025em;cursor:pointer}
+.role-restart{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 9px;width:100%;background:#f0dbcf;border:2px solid #ac6e59;border-top:2px solid #ac6e59;color:#743d34;padding:13px 10px;text-align:center;font:700 11px/1.4 var(--mono);letter-spacing:.02em;cursor:pointer}
+.role-restart .restart-icon{font-size:19px;line-height:1}
+.role-restart .restart-label{white-space:normal}
+.role-restart .restart-warning{display:block;flex-basis:100%;font:500 10px/1.4 var(--body);color:#6c544c}
+.role-restart:focus-visible{outline:3px solid #7b382f;outline-offset:3px}
 .role-restart:hover,.role-restart:focus-visible{background:#f3e5cf;color:var(--red)}
 @media(max-width:750px){.topbar-actions{gap:6px}.character-switch{padding:9px 10px!important}.character-switch .button-label{display:none}.character-switch span:first-child{font-size:19px}.character-switch{min-width:38px;justify-content:center}}
 
