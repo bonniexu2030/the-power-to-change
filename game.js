@@ -404,6 +404,17 @@ function revealStoryText(paragraphSelector, lockedSelector) {
   startParagraph();
 }
 
+/* Illustrated chapters already show the action visually. Keep their text
+ * introduction brief by default, with all the original relational callbacks
+ * and context available to any reader who wants the full written version. */
+function storyContextHTML(paragraphs){
+ const items=paragraphs.filter(Boolean);
+ const rendered=items.slice(0,2).map(p=>'<p>'+safeText(p)+'</p>').join('');
+ if(items.length<=2)return rendered;
+ const remainder=items.slice(2).map(p=>'<p>'+safeText(p)+'</p>').join('');
+ return rendered+'<details class="full-story-context"><summary>Read full character context and earlier choices</summary>'+
+  '<div class="full-story-context-content">'+remainder+'</div></details>';
+}
 function makeButton(label,handler,classes='btn btn-primary'){
   const button=document.createElement('button');button.type='button';button.className=classes;button.textContent=label;button.addEventListener('click',handler);return button;
 }
@@ -511,7 +522,7 @@ function renderScene(){
    '<section class="vn-entry"><p class="chapter-eyebrow">ILLUSTRATED SCENE · DECEMBER 3, 1955</p><h3>Words That Travel · Marcus and David</h3><p>Experience their conversation before deciding how Marcus will respond to the boycott.</p><button type="button" id="open-marcus-vn" class="btn btn-secondary">Replay illustrated conversation ↗</button><span class="vn-entry-status" id="marcus-vn-status">'+(state.ch1vnSeen?'✓ Conversation experienced':'Optional replay · Skip is available inside the scene')+'</span></section>':
  isDaniel?
    '<section class="vn-entry"><p class="chapter-eyebrow">ILLUSTRATED SCENE · DECEMBER 3, 1955</p><h3>Business as Usual · Daniel and Mr. Bennett</h3><p>Watch their conversation at the hardware store while Thomas Reed is present, then decide how Daniel responds to his employer.</p><button type="button" id="open-daniel-ch1-vn" class="btn btn-secondary">Replay illustrated conversation ↗</button><span class="vn-entry-status" id="daniel-ch1-vn-status">'+(state.ch1danielvnSeen?'✓ Conversation experienced':'Skip is available inside the scene')+'</span></section>':'';
- body.innerHTML=`<p class="chapter-eyebrow">DECEMBER 1955 · A STORY IN FIVE CHAPTERS</p><h1>${safeText(data.heading)}</h1><p class="place-time">${safeText(data.place)}</p><div class="story-prose">${intro.map(p=>`<p>${safeText(p)}</p>`).join('')}</div>${illustrated}<section class="prompt"><h2>${safeText(data.prompt)}</h2><div class="choice-list" id="choices"></div><p class="mini-note">There is no perfect answer. The journal tracks circumstances, not morality.</p></section>`;
+ body.innerHTML=`<p class="chapter-eyebrow">DECEMBER 1955 · A STORY IN FIVE CHAPTERS</p><h1>${safeText(data.heading)}</h1><p class="place-time">${safeText(data.place)}</p><div class="story-prose">${storyContextHTML(intro)}</div>${illustrated}<section class="prompt"><h2>${safeText(data.prompt)}</h2><div class="choice-list" id="choices"></div><p class="mini-note">There is no perfect answer. The journal tracks circumstances, not morality.</p></section>`;
  const list=body.querySelector('#choices');
  data.choices.forEach((choice,index)=>{
   const b=document.createElement('button');b.type='button';b.className='choice';b.innerHTML=`<span class="choice-number">${String.fromCharCode(65+index)}</span><span>${safeText(choice.label)}</span>`;
@@ -578,7 +589,7 @@ function renderSceneChapter2(){
  }
  const illustrated=state.role==='marcus'?
    '<section class="vn-entry"><p class="chapter-eyebrow">ILLUSTRATED CONVERSATION · DECEMBER 15, 1955</p><h3>The work behind the movement · Marcus and David</h3><p>Listen to how ride schedules, school, and community responsibilities intersect before making Marcus’s next decisions.</p><button type="button" id="open-marcus-ch2-vn" class="btn btn-secondary">Play illustrated conversation ↗</button><span class="vn-entry-status" id="marcus-ch2-vn-status">'+(state.ch2vnSeen?'✓ Conversation experienced':'Skip is available inside the scene')+'</span></section>':'';
- body.innerHTML='<p class="chapter-eyebrow">DECEMBER 1955 · CHAPTER II OF FIVE</p><h1>'+safeText(role.heading)+'</h1><p class="place-time">'+safeText(role.place)+'</p><div class="story-prose">'+paragraphs.filter(Boolean).map(p=>'<p>'+safeText(p)+'</p>').join('')+'</div>'+illustrated+promptHtml;
+ body.innerHTML='<p class="chapter-eyebrow">DECEMBER 1955 · CHAPTER II OF FIVE</p><h1>'+safeText(role.heading)+'</h1><p class="place-time">'+safeText(role.place)+'</p><div class="story-prose">'+storyContextHTML(paragraphs)+'</div>'+illustrated+promptHtml;
  if(state.role==='marcus' && !state.choices.ch2prep){
    const list=body.querySelector('#prep-choices');
    [{id:'confirm',label:'Ask drivers to confirm their availability the evening before.'},{id:'meetpoint',label:'Suggest a shared pickup point for neighbors going the same way.'}].forEach((c,i)=>{
@@ -660,7 +671,7 @@ function renderSceneChapter3(){
    '<section class="vn-entry"><p class="chapter-eyebrow">ILLUSTRATED CONVERSATION · FEBRUARY 24, 1956</p><h3>A difficult conversation · Marcus and David</h3><p>They disagree about personal risk and responsibility. After the scene, decide what Marcus tells his mother and how he responds to the boycott.</p><button type="button" id="open-marcus-ch3-vn" class="btn btn-secondary">Play illustrated conversation ↗</button><span class="vn-entry-status" id="marcus-ch3-vn-status">'+(state.ch3vnSeen?'✓ Conversation experienced':'Skip is available inside the scene')+'</span></section>':
   state.role==='daniel'&&state.choices.ch3talk?
    '<section class="vn-entry"><p class="chapter-eyebrow">ILLUSTRATED CONVERSATION · FEBRUARY 24, 1956</p><h3>At home with Sarah · Daniel and Sarah</h3><p>Experience the private conversation following your choice about how Daniel approaches Sarah. Their dialogue prepares him for the decision at Bennett’s Hardware.</p><button type="button" id="open-daniel-ch3-vn" class="btn btn-secondary">Replay illustrated conversation ↗</button><span class="vn-entry-status" id="daniel-ch3-vn-status">'+(state.ch3danielvnSeen?'✓ Conversation experienced':'Skip is available inside the scene')+'</span></section>':'';
- body.innerHTML='<p class="chapter-eyebrow">FEBRUARY 1956 · CHAPTER III OF FIVE</p><h1>'+safeText(role.heading)+'</h1><p class="place-time">'+safeText(role.place)+'</p><div class="story-prose">'+paragraphList.map(p=>'<p>'+safeText(p)+'</p>').join('')+'</div>'+illustrated+promptMarkup;
+ body.innerHTML='<p class="chapter-eyebrow">FEBRUARY 1956 · CHAPTER III OF FIVE</p><h1>'+safeText(role.heading)+'</h1><p class="place-time">'+safeText(role.place)+'</p><div class="story-prose">'+storyContextHTML(paragraphList)+'</div>'+illustrated+promptMarkup;
  const list=body.querySelector(small?'#chapter-three-talk':'#chapter-three-choices');
  const options=small?role.exchange.options:role.choices;
  options.forEach((choice,i)=>{
@@ -768,7 +779,7 @@ function renderSceneChapter4(){
  const alreadyRead=!!state.ch4caseOpened;
  body.innerHTML='<p class="chapter-eyebrow">JUNE–NOVEMBER 1956 · CHAPTER IV OF FIVE</p><h1>'+safeText(role.heading)+'</h1>'+
   '<p class="place-time">'+safeText(role.place)+'</p>'+
-  '<div class="story-prose">'+parts.filter(Boolean).map(p=>'<p>'+safeText(p)+'</p>').join('')+'</div>'+
+  '<div class="story-prose">'+storyContextHTML(parts)+'</div>'+
   illustrated+'<section class="chapter-four-evidence"><div class="casefile-mini-heading">THE HISTORICAL RECORD · BROWDER v. GAYLE</div>'+
   '<p>Black women challenged the bus-segregation laws in federal court. Their testimony became part of the legal case that changed Montgomery. The Supreme Court has now affirmed the ruling, but the order has not yet taken effect.</p>'+
   '<div id="ch4-case-gate"'+(alreadyRead?' hidden':'')+'><p class="mini-note">Open the courthouse file before making your next decision. You can examine original testimony and the court ruling through the source links.</p><button type="button" class="btn btn-secondary" id="ch4-open-file">Examine the courthouse file →</button></div>'+
@@ -1029,7 +1040,7 @@ function renderSceneChapter5(){
  ].filter(Boolean);
  body.innerHTML='<p class="chapter-eyebrow">DECEMBER 20–21, 1956 · CHAPTER V OF FIVE</p>'+
   '<h1>'+safeText(role.heading)+'</h1><p class="place-time">'+safeText(role.place)+'</p>'+
-  '<div class="story-prose">'+paragraphs.map(p=>'<p>'+safeText(p)+'</p>').join('')+'</div>'+
+  '<div class="story-prose">'+storyContextHTML(paragraphs)+'</div>'+
   (state.role==='evelyn'?'<section class="vn-entry"><p class="chapter-eyebrow">ILLUSTRATED CONVERSATION · OPTIONAL</p><h3>A moment with Ruth</h3><p>Experience Evelyn and Ruth’s conversation as a visual novel scene. The portraits and dialogue follow the style you approved.</p><button type="button" id="open-vn-scene" class="btn btn-secondary">'+(state.ch5vnSeen?'Replay illustrated conversation ↗':'Play illustrated conversation ↗')+'</button><span class="vn-entry-status" id="vn-entry-status">'+(state.ch5vnSeen?'✓ Conversation experienced':'Narration and dialogue · No decisions changed')+'</span></section>':'')+
   (state.role==='marcus'?'<section class="vn-entry"><p class="chapter-eyebrow">ILLUSTRATED CONVERSATION · DECEMBER 20, 1956</p><h3>What comes after victory? · Marcus and David</h3><p>A final conversation about the end of the boycott, friendship, teaching, and what remains to be changed.</p><button type="button" id="open-marcus-ch5-vn" class="btn btn-secondary">Play illustrated conversation ↗</button><span class="vn-entry-status" id="marcus-ch5-vn-status">'+(state.ch5marcusvnSeen?'✓ Conversation experienced':'Skip is available inside the scene')+'</span></section>':'')+
   '<section class="prompt"><h2>'+safeText(role.prompt)+'</h2>'+
