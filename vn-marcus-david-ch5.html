@@ -56,11 +56,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:15px;pa
 .portrait,.portrait-label{transition:opacity .26s ease,visibility .26s ease,filter .35s,transform .35s}
 .narration{z-index:12}
 @media(max-width:750px){.scene{background-position:43% center}}
+/* The existing bouncing down-arrow inside each dialogue card is the
+   visible advance control. The legacy duplicate Next toolbar button is
+   retained only for internal event compatibility, not shown to players. */
+.tools #next{display:none!important}
+.caret{pointer-events:none}
+.dialogue-box,.narration{cursor:pointer}
+.dialogue-box:hover .caret,.narration:hover .caret{color:#633c2c}
 </style></head><body>
 <div class="shell"><header><div class="logo"><i>✳</i> THE POWER<br> &nbsp;&nbsp;&nbsp;TO CHANGE</div><div class="smallcaps">381 Days · Illustrated conversation · Chapter V</div><div class="header-right"><span class="pill">Chapter 5 · Marcus & David</span><span class="pill">CHAPTER V</span></div></header>
 <main class="scene" id="scene"><div class="wall"></div><div class="window"></div><div class="wall-art"></div><div class="tabletop"></div><div class="kitchen-mark"><small>DECEMBER 20, 1956</small><strong>Marcus’s room</strong></div><div class="scene-counter" id="counter">1 / 8</div>
 <div class="dialogue-layer"><img id="marcus" class="portrait left is-portrait-hidden" alt="Illustrated portrait of Marcus Ellis" src=""><img id="david" class="portrait right is-portrait-hidden" alt="Illustrated portrait of Marcus's friend David" src=""><span id="mlabel" class="portrait-label left is-portrait-hidden">MARCUS</span><span id="dlabel" class="portrait-label right is-portrait-hidden">DAVID</span>
-<section id="dialogue" class="dialogue-box is-hidden" aria-label="Character dialogue" tabindex="0" role="button"><div class="speaker" id="speaker">DAVID</div><div class="dialogue-text" id="spoken" aria-live="off"></div><span class="caret" aria-hidden="true">▾</span></section>
+<section id="dialogue" class="dialogue-box is-hidden" aria-label="Character dialogue" tabindex="0" role="button" aria-label="Continue dialogue by clicking this box or the bouncing down arrow"><div class="speaker" id="speaker">DAVID</div><div class="dialogue-text" id="spoken" aria-live="off"></div><span class="caret" aria-hidden="true">▾</span></section>
 <section id="narration" class="narration" aria-label="Narration" tabindex="0" role="button"><p class="narrator-title">FROM THE STORY</p><div class="dialogue-text" id="narrated" aria-live="off"></div><span class="caret" aria-hidden="true">▾</span></section>
 </div></main>
 <div class="tools"><button class="tool-btn" type="button" id="back">← Previous</button><button class="tool-btn dark" type="button" id="next">Continue →</button><button class="tool-btn" type="button" id="history-toggle" aria-expanded="false" aria-controls="history">Dialogue history</button><button class="tool-btn" type="button" id="replay">Replay scene</button><button class="tool-btn" type="button" id="skip-scene">Skip scene →</button><span class="tool-help">Click the box to finish a line; click again to advance. Space / Enter work too.</span></div>
