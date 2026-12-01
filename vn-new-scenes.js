@@ -1,4 +1,4 @@
-/* Original illustrated fiction, based on the approved chapter storylines. All speakers are fictional. */
+/* Original fictional dialogue, condensed for an approximately 5–10-minute perspective playthrough. All milestones and branching variants retained. */
 window.PTCNewScenes = {
   "evelyn-1": {
     "title": "A Promise for Monday",
@@ -21,20 +21,12 @@ window.PTCNewScenes = {
         "text": "I’ll still need to reach Mrs. Whitmore’s house by eight."
       },
       {
-        "who": "ruth",
-        "text": "But they arrested that lady because something wasn’t fair, didn’t they?"
-      },
-      {
         "who": "narrator",
         "text": "Evelyn has taught her daughter to question unfairness. Tonight, the question touches the rent, their food, and her job."
       },
       {
         "who": "evelyn",
         "text": "Yes, baby. And people are asking everyone to stay off those buses on Monday."
-      },
-      {
-        "who": "ruth",
-        "text": "Will you?"
       },
       {
         "who": "narrator",
@@ -56,20 +48,12 @@ window.PTCNewScenes = {
         "right": "lottie"
       },
       {
-        "who": "narrator",
-        "text": "After Lottie leaves, Ruth waits by the table. The question is no longer whether the boycott matters. It is what Evelyn can risk."
-      },
-      {
         "who": "ruth",
         "text": "So what are you going to do, Mama?"
       },
       {
         "who": "evelyn",
         "text": "I haven’t decided. But I’m listening."
-      },
-      {
-        "who": "narrator",
-        "text": "Your next choice determines how Evelyn gets to work on the first day of the boycott."
       }
     ]
   },
@@ -103,16 +87,8 @@ window.PTCNewScenes = {
         "text": "So the ride isn’t coming?"
       },
       {
-        "who": "lottie",
-        "text": "I don’t know when it can. I’ve been calling on everyone I know."
-      },
-      {
         "who": "evelyn",
         "text": "Mrs. Whitmore expects me there on time. She won’t see this as her problem."
-      },
-      {
-        "who": "lottie",
-        "text": "That’s what worries me. You’re not the only one depending on that ride."
       },
       {
         "who": "narrator",
@@ -121,10 +97,6 @@ window.PTCNewScenes = {
       {
         "who": "evelyn",
         "text": "I thought it might be one Monday. Now every morning is a negotiation."
-      },
-      {
-        "who": "lottie",
-        "text": "And every missed ride means somebody might miss work."
       },
       {
         "who": "evelyn",
@@ -187,21 +159,12 @@ window.PTCNewScenes = {
         "text": "I am. Especially when I think of you."
       },
       {
-        "who": "ruth",
-        "text": "Then why does Lottie Mae keep helping?"
-      },
-      {
         "who": "evelyn",
         "text": "Because she knows the way things are isn’t fair. And because people look after one another."
       },
       {
         "who": "narrator",
         "text": "Evelyn turns the radio down. A neighbor also needs an emergency ride tomorrow; Lottie Mae has asked for help."
-      },
-      {
-        "who": "lottie",
-        "text": "Evelyn, I hate asking again. They’ve already missed two days’ wages.",
-        "right": "lottie"
       },
       {
         "who": "evelyn",
@@ -249,10 +212,6 @@ window.PTCNewScenes = {
         "text": "It is a real victory, Ruth. But the order has not taken effect yet."
       },
       {
-        "who": "ruth",
-        "text": "Then we still have to walk?"
-      },
-      {
         "who": "narrator",
         "text": "There is another knock. Lottie Mae steps inside clutching news about the transportation network."
       },
@@ -267,11 +226,6 @@ window.PTCNewScenes = {
         "right": "lottie"
       },
       {
-        "who": "lottie",
-        "text": "The people who depend on it still have to reach work in the morning.",
-        "right": "lottie"
-      },
-      {
         "who": "evelyn",
         "text": "We’ve walked and worried for eleven months. And the bills haven’t waited for any court.",
         "right": "lottie"
@@ -280,14 +234,6 @@ window.PTCNewScenes = {
         "who": "lottie",
         "text": "I’m not asking you to do everything. We need to figure out what we can still do.",
         "right": "lottie"
-      },
-      {
-        "who": "narrator",
-        "text": "Ruth’s worn shoes sit beside the door. Legal progress has not yet made the practical burden disappear."
-      },
-      {
-        "who": "ruth",
-        "text": "Is the victory real if we still can’t get there?"
       },
       {
         "who": "evelyn",
@@ -321,25 +267,12 @@ window.PTCNewScenes = {
         }
       },
       {
-        "who": "daniel",
-        "text": "Afternoon, Thomas. What can I help you find?"
-      },
-      {
         "who": "thomas",
         "text": "A few things for people helping neighbors get to work. They’re trying to manage without the buses."
       },
       {
-        "who": "daniel",
-        "text": "We should have most of that here."
-      },
-      {
         "who": "narrator",
         "text": "Mr. Bennett comes in from the back room and looks at the list."
-      },
-      {
-        "who": "bennett",
-        "text": "What’s all this for?",
-        "right": "bennett"
       },
       {
         "who": "daniel",
@@ -358,11 +291,6 @@ window.PTCNewScenes = {
       {
         "who": "thomas",
         "text": "I’m paying the same price as anyone else.",
-        "right": "thomas"
-      },
-      {
-        "who": "daniel",
-        "text": "I know.",
         "right": "thomas"
       },
       {
@@ -423,10 +351,6 @@ window.PTCNewScenes = {
         "text": "I think the way Black passengers are treated is wrong. But we can’t pretend your job doesn’t matter."
       },
       {
-        "who": "daniel",
-        "text": "I know. We live with the wages from that store."
-      },
-      {
         "who": "sarah",
         "text": "Then tell me what you’re thinking. And hear me when I tell you what frightens me."
       },
@@ -483,10 +407,6 @@ window.PTCNewScenes = {
         "text": "The court says segregated seating violates the law."
       },
       {
-        "who": "bennett",
-        "text": "The law can say anything. It doesn’t mean I have to like it."
-      },
-      {
         "who": "narrator",
         "text": "The organized carpool has been ordered to stop, even though the integration order is not yet in effect. People will still have trouble getting to work."
       },
@@ -497,10 +417,6 @@ window.PTCNewScenes = {
       {
         "who": "bennett",
         "text": "You’ve been quiet, Daniel. What do you think?"
-      },
-      {
-        "who": "narrator",
-        "text": "Daniel knows that silence could protect his position. He also knows his employer is waiting for an answer."
       },
       {
         "who": "daniel",
@@ -546,10 +462,6 @@ window.PTCNewScenes = {
         "text": "The buses are integrated today. That part is real."
       },
       {
-        "who": "bennett",
-        "text": "You sound pleased."
-      },
-      {
         "who": "narrator",
         "text": "Daniel remembers Thomas Reed standing at this counter months earlier. The boycott was won by Black residents who walked, organized, testified and challenged segregation."
       },
@@ -572,10 +484,6 @@ window.PTCNewScenes = {
       {
         "who": "daniel",
         "text": "I’m deciding what kind of person I mean to be when someone else is standing right here."
-      },
-      {
-        "who": "narrator",
-        "text": "Sarah’s earlier questions come back to him: what do you believe, and what are you willing to do?"
       },
       {
         "who": "narrator",
