@@ -435,7 +435,7 @@ function renderRoles(){
   if(saved){
    const restart=document.createElement('button');
    restart.type='button';restart.className='role-restart';
-   restart.textContent='↺ Restart '+role.name+' from Chapter I';
+   restart.innerHTML='<span class="restart-icon" aria-hidden="true">↺</span><span class="restart-label">RESTART '+safeText(role.name.toUpperCase())+' FROM CHAPTER I</span><span class="restart-warning">Resets saved choices · Confirmation required</span>';
    restart.addEventListener('click',()=>restartRole(id));
    slot.append(restart);
   }
