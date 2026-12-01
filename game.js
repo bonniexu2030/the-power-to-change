@@ -1129,6 +1129,11 @@ function openPoeticFinalConclusion(){
 const poeticFinalDialog=document.getElementById('poetic-final-dialog');
 if(poeticFinalDialog){
  document.getElementById('poetic-final-close').addEventListener('click',()=>poeticFinalDialog.close());
+ window.addEventListener('message',event=>{
+   const frame=document.getElementById('poetic-final-frame');
+   if(event.origin!==window.location.origin||!frame||event.source!==frame.contentWindow)return;
+   if(event.data?.type==='power-to-change-poetic-return'&&poeticFinalDialog.open)poeticFinalDialog.close();
+ });
  document.getElementById('poetic-final-other').addEventListener('click',()=>{
    poeticFinalDialog.close();
    switchCharacter();
