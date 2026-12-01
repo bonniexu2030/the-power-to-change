@@ -353,8 +353,17 @@ function play(){stop();if(elapsed>=duration)elapsed=0;running=true;pauseButton.t
 function replay(){elapsed=0;render(0);if(reduced){stop();return;}play();}
 returnButton.addEventListener('click',()=>{
  stop();
- if(window.parent!==window){window.parent.postMessage({type:'power-to-change-poetic-return'},window.location.origin);}
- else window.location.href='game.html';
+ if(window.parent!==window){
+  // This finale is hosted by the game on the same origin. Close the actual
+  // dialog instead of relying entirely on an asynchronous message.
+  try{
+   const closeButton=window.parent.document.getElementById('poetic-final-close');
+   if(closeButton){closeButton.click();return;}
+  }catch(error){/* Other embed hosts may be cross-origin. */}
+  window.parent.postMessage({type:'power-to-change-poetic-return'},window.location.origin);
+ }else{
+  window.location.href='game.html';
+ }
 });
 document.getElementById('replay').addEventListener('click',replay);
 pauseButton.addEventListener('click',()=>{
