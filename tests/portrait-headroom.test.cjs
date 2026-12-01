@@ -64,8 +64,8 @@ test('new illustrated player matches revised crop and lower placement without sh
 test('real game uses cache-busted stylesheet and every real illustrated route',()=>{
  const h=read('game.html'),js=read('game.js');
  assert.match(h,/game\.css\?v=20261201-final-polish-v1/);
- assert.match(h,/game\.js\?v=20261124-portrait-headroom-v1/);
- assert.match(js,/v:'20261124-portrait-headroom-v1'/);
+ assert.match(h,/game\.js\?v=20261201-final-polish-v1/);
+ assert.match(js,/v:'20261201-short-scenes-v1'/);
  for(const id of ['evelyn-5','marcus-1','marcus-2','marcus-3','marcus-4','marcus-5','daniel-1','daniel-3-talk'])
    assert.ok(js.includes("'"+id+"':{file:"),'legacy scene retained: '+id);
  for(const id of ['evelyn-1','evelyn-2','evelyn-3','evelyn-4','daniel-2','daniel-3-intro','daniel-4','daniel-5'])
