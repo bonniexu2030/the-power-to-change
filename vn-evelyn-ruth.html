@@ -56,11 +56,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:15px;pa
 .portrait,.portrait-label{transition:opacity .26s ease,visibility .26s ease,filter .35s,transform .35s}
 .narration{z-index:12}
 @media(max-width:750px){.scene{background-position:43% center}}
+/* The existing bouncing down-arrow inside each dialogue card is the
+   visible advance control. The legacy duplicate Next toolbar button is
+   retained only for internal event compatibility, not shown to players. */
+.tools #next{display:none!important}
+.caret{pointer-events:none}
+.dialogue-box,.narration{cursor:pointer}
+.dialogue-box:hover .caret,.narration:hover .caret{color:#633c2c}
 </style></head><body>
 <div class="shell"><header><div class="logo"><i>✳</i> THE POWER<br> &nbsp;&nbsp;&nbsp;TO CHANGE</div><div class="smallcaps">381 Days · Dialogue prototype · Revised layout</div><div class="header-right"><span class="pill">Chapter 5 · Evelyn & Ruth</span><span class="pill">Preview only</span></div></header>
 <main class="scene" id="scene"><div class="wall"></div><div class="window"></div><div class="wall-art"></div><div class="tabletop"></div><div class="kitchen-mark"><small>DECEMBER 20, 1956</small><strong>Evelyn’s kitchen</strong></div><div class="scene-counter" id="counter">1 / 8</div>
 <div class="dialogue-layer"><img id="evelyn" class="portrait left is-portrait-hidden" alt="Illustrated portrait of Evelyn Brooks" src=""><img id="ruth" class="portrait right is-portrait-hidden" alt="Illustrated portrait of Ruth Brooks" src=""><span id="elabel" class="portrait-label left is-portrait-hidden">EVELYN</span><span id="rlabel" class="portrait-label right is-portrait-hidden">RUTH</span>
-<section id="dialogue" class="dialogue-box is-hidden" aria-label="Character dialogue" tabindex="0" role="button"><div class="speaker" id="speaker">RUTH</div><div class="dialogue-text" id="spoken" aria-live="off"></div><span class="caret" aria-hidden="true">▾</span></section>
+<section id="dialogue" class="dialogue-box is-hidden" aria-label="Character dialogue" tabindex="0" role="button" aria-label="Continue dialogue by clicking this box or the bouncing down arrow"><div class="speaker" id="speaker">RUTH</div><div class="dialogue-text" id="spoken" aria-live="off"></div><span class="caret" aria-hidden="true">▾</span></section>
 <section id="narration" class="narration" aria-label="Narration" tabindex="0" role="button"><p class="narrator-title">FROM THE STORY</p><div class="dialogue-text" id="narrated" aria-live="off"></div><span class="caret" aria-hidden="true">▾</span></section>
 </div></main>
 <div class="tools"><button class="tool-btn" type="button" id="back">← Previous</button><button class="tool-btn dark" type="button" id="next">Continue →</button><button class="tool-btn" type="button" id="history-toggle" aria-expanded="false" aria-controls="history">Dialogue history</button><button class="tool-btn" type="button" id="replay">Replay scene</button><span class="tool-help">Click the box to finish a line; click again to advance. Space / Enter work too.</span></div>
@@ -83,6 +90,13 @@ for(const person of ["evelyn","ruth"]){
 const ptcBackground=ptcArt.backgrounds&&ptcArt.backgrounds.brooksKitchen;
 if(ptcBackground)document.getElementById('scene').style.setProperty('--ptc-scene-bg','url("'+ptcBackground+'")');
 const lines=[{"speaker": "narrator", "text": "Evelyn unfolds the newspaper at the kitchen table. Ruth watches her face, trying to understand whether the news is good or frightening."}, {"speaker": "ruth", "text": "Mama? Does that mean we can sit wherever we want?"}, {"speaker": "evelyn", "text": "It means the law can’t tell us where to sit because of the color of our skin, baby."}, {"speaker": "ruth", "text": "Will everybody be happy about that?"}, {"speaker": "evelyn", "text": "No, sweetheart. Not everybody. But that doesn’t make it any less right."}, {"speaker": "narrator", "text": "Ruth looks toward the window. A bus passes somewhere beyond the street, its engine faint in the evening air."}, {"speaker": "ruth", "text": "Do you think we could ride together tomorrow?"}, {"speaker": "evelyn", "text": "We’ll talk about it tonight. Whatever we decide, we’ll face it together."}];
+
+/* Shorter read-through: retain the conflict, historical context, player
+   dilemma, and any extra lines reflecting earlier player choices. */
+const PTC_KEY_BEATS=new Set(["Evelyn unfolds the newspaper at the kitchen table. Ruth watches her face, trying to understand whether the news is good or frightening.","Mama? Does that mean we can sit wherever we want?","It means the law can’t tell us where to sit because of the color of our skin, baby.","Will everybody be happy about that?","No, sweetheart. Not everybody. But that doesn’t make it any less right.","Ruth looks toward the window. A bus passes somewhere beyond the street, its engine faint in the evening air.","Do you think we could ride together tomorrow?","We’ll talk about it tonight. Whatever we decide, we’ll face it together."]);
+const PTC_BASE_BEATS=new Set(["Evelyn unfolds the newspaper at the kitchen table. Ruth watches her face, trying to understand whether the news is good or frightening.","Mama? Does that mean we can sit wherever we want?","It means the law can’t tell us where to sit because of the color of our skin, baby.","Will everybody be happy about that?","No, sweetheart. Not everybody. But that doesn’t make it any less right.","Ruth looks toward the window. A bus passes somewhere beyond the street, its engine faint in the evening air.","Do you think we could ride together tomorrow?","We’ll talk about it tonight. Whatever we decide, we’ll face it together."]);
+lines.splice(0,lines.length,...lines.filter(beat=>PTC_KEY_BEATS.has(beat.text)||!PTC_BASE_BEATS.has(beat.text)));
+if(lines.length>15)throw new Error('Illustrated scene exceeds the 15-slide maximum');
 let index=0,visible=0,finished=false,frame=null,prior=0,historyOpen=false;
 const $=id=>document.getElementById(id);
 const portraitNames={evelyn:'EVELYN',ruth:'RUTH'};

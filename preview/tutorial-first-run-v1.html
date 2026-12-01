@@ -127,6 +127,9 @@ h1{font:600 clamp(35px,5vw,61px)/.95 "Cormorant Garamond",Georgia,serif;letter-s
  .footer-meta{font-size:10px}.bottom-nav{flex-direction:column-reverse;align-items:stretch}.bottom-actions{justify-content:stretch}.bottom-actions .btn{flex:1}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.scenario #next-line{font-size:22px;min-width:51px;animation:ptc-tutorial-caret 1s ease-in-out infinite}
+@keyframes ptc-tutorial-caret{50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.scenario #next-line{animation:none!important}}
 </style>
 </head>
 <body>
@@ -183,7 +186,7 @@ h1{font:600 clamp(35px,5vw,61px)/.95 "Cormorant Garamond",Georgia,serif;letter-s
     {
      tag:"FIELD NOTES / 02 OF 04",
      heading:"Listen before you decide.",
-     html:"<p>Each chapter includes an illustrated conversation. Use <em>Continue</em> to move forward, <em>Back</em> to revisit a line, and <em>Skip Scene</em> to go straight to the choice.</p><p>Try those controls on this sample exchange. The text is demonstration dialogue, not a scene from the playable story.</p>",
+     html:"<p>Each chapter includes an illustrated conversation. Use the <em>bouncing down triangle</em> to advance, <em>Back</em> to revisit a line, and <em>Skip Scene</em> to go straight to the choice.</p><p>Try those controls on this sample exchange. The text is demonstration dialogue, not a scene from the playable story.</p>",
      note:"Some scenes offer additional history or replay controls. Your choices are made after the conversation, not during this practice."
     },
     {
@@ -245,8 +248,8 @@ h1{font:600 clamp(35px,5vw,61px)/.95 "Cormorant Garamond",Georgia,serif;letter-s
       '<div class="controls-row"><button class="btn btn-small" id="prev-line" '+(line===0?'disabled':'')+'>← Back</button>'+
       '<button class="btn btn-small" id="history-toggle">History</button>'+
       '<button class="btn btn-small btn-outline" id="skip-scene">Skip Scene ↗</button>'+
-      '<button class="btn btn-primary btn-small" id="next-line">'+(line===dialogue.length-1?'Finish scene →':'Continue →')+'</button></div></div>'+
-      '<p class="helper">Try <strong>Continue</strong> and <strong>Back</strong>. Use <strong>History</strong> to see earlier lines in this practice, or <strong>Skip Scene</strong> to move ahead.</p>'+
+      '<button class="btn btn-primary btn-small" id="next-line" aria-label="Continue dialogue using the bouncing triangle">'+'▾'+'</button></div></div>'+
+      '<p class="helper">Try the <strong>bouncing triangle</strong> and <strong>Back</strong>. Use <strong>History</strong> to revisit lines or <strong>Skip Scene</strong> to move ahead.</p>'+
       '<div id="history-panel" class="demo-popover" hidden><h4>Dialogue history</h4><p>'+dialogue.slice(0,line+1).map(x=>'<strong>'+escapeHTML(x.speaker)+':</strong> '+escapeHTML(x.text)).join('<br><br>')+'</p><button class="btn btn-small" id="history-close">Close history</button></div>';
     $('prev-line').addEventListener('click',()=>{touchedDialogue=true;line=Math.max(0,line-1);renderDialogue()});
     $('next-line').addEventListener('click',()=>{touchedDialogue=true;if(line===dialogue.length-1){step=2;draw()}else{line++;renderDialogue()}});

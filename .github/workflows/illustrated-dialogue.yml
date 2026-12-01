@@ -16,9 +16,9 @@ jobs:
         with:
           node-version: '22'
       - name: Check all scenes, dialogue, assets and original game state wiring
-        run: node --test tests/illustrated-conversion.test.cjs tests/poetic-ending.test.cjs tests/onboarding-map-removal.test.cjs tests/portrait-headroom.test.cjs
+        run: node --test tests/illustrated-conversion.test.cjs tests/poetic-ending.test.cjs tests/onboarding-map-removal.test.cjs tests/portrait-headroom.test.cjs tests/final-playthrough.test.cjs
   browser-flow:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: static-integrity
     timeout-minutes: 20
     steps:
@@ -29,9 +29,9 @@ jobs:
       - name: Install Playwright test and Chromium
         run: |
           npm install --no-save @playwright/test
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Start local static game server
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/ptc-http.log 2>&1 &
       - name: Exercise every illustrated chapter and saved choice flow
-        run: npx playwright test tests/illustrated-flow.spec.cjs tests/poetic-ending.spec.cjs tests/onboarding-map-removal.spec.cjs tests/portrait-headroom.spec.cjs --workers=1 --reporter=line
+        run: npx playwright test tests/illustrated-flow.spec.cjs tests/poetic-ending.spec.cjs tests/onboarding-map-removal.spec.cjs tests/portrait-headroom.spec.cjs tests/final-playthrough.spec.cjs --workers=1 --reporter=line

@@ -110,12 +110,12 @@ h1 em, h2 em { color: var(--red); font-weight: 500; }
 .movement-women { margin-bottom: 0; }
 .how-section { background: #e5dac6; padding: 85px 0; }
 .how-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; }
-.how-title > p:last-child { max-width: 340px; color: var(--muted); line-height: 1.65; font-size: 14px; margin-top: 25px; }
+.how-title > p:last-child { max-width: 460px; color: var(--muted); line-height: 1.65; font-size: 17px; margin-top: 25px; }
 .steps-list { border-top: 1px solid var(--line); }
 .step { display: grid; grid-template-columns: 42px 1fr 20px; gap: 15px; align-items: start; padding: 21px 0; border-bottom: 1px solid var(--line); }
-.step-number { color: var(--red); font: 10px var(--mono); padding-top: 2px; }
-.step h4 { font: 500 10px var(--mono); letter-spacing: .08em; margin: 0 0 7px; }
-.step p { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0; max-width: 400px; }
+.step-number { color: var(--red); font: 13px var(--mono); padding-top: 2px; }
+.step h4 { font: 600 14px var(--mono); letter-spacing: .05em; margin: 0 0 8px; }
+.step p { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0; max-width: 450px; }
 .step-mark { color: var(--red); }
 .closing-section { padding-top: 95px; padding-bottom: 95px; }
 .closing-paper { background: #e9dfcb; max-width: 760px; margin: auto; padding: 65px 80px; position: relative; transform: rotate(-.5deg); box-shadow: 2px 8px 18px rgba(50,40,25,.12); }

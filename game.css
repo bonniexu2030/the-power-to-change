@@ -231,7 +231,11 @@
 .character-switch[hidden]{display:none!important}
 .role-slot{display:flex;flex-direction:column;min-width:0;gap:0}
 .role-slot .role-card{width:100%;flex:1}
-.role-restart{display:block;width:100%;background:#e8dbc6;border:1px solid #b8aa90;border-top:0;color:#7d5142;padding:13px 12px;text-align:center;font:500 9px/1.5 var(--mono);letter-spacing:.025em;cursor:pointer}
+.role-restart{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 9px;width:100%;background:#f0dbcf;border:2px solid #ac6e59;border-top:2px solid #ac6e59;color:#743d34;padding:13px 10px;text-align:center;font:700 11px/1.4 var(--mono);letter-spacing:.02em;cursor:pointer}
+.role-restart .restart-icon{font-size:19px;line-height:1}
+.role-restart .restart-label{white-space:normal}
+.role-restart .restart-warning{display:block;flex-basis:100%;font:500 10px/1.4 var(--body);color:#6c544c}
+.role-restart:focus-visible{outline:3px solid #7b382f;outline-offset:3px}
 .role-restart:hover,.role-restart:focus-visible{background:#f3e5cf;color:var(--red)}
 @media(max-width:750px){.topbar-actions{gap:6px}.character-switch{padding:9px 10px!important}.character-switch .button-label{display:none}.character-switch span:first-child{font-size:19px}.character-switch{min-width:38px;justify-content:center}}
 
@@ -291,3 +295,12 @@ body.illustrated-mode:not(.illustrated-ready) #scene-body > #ch4-choice-area{dis
 .illustrated-cue .btn{margin:0}
 .illustrated-cue p{margin:11px 0 0;font-size:13px;line-height:1.5;color:#665747}
 @media(max-width:650px){.illustrated-cue{padding:15px}.illustrated-cue .btn{width:100%;white-space:normal}}
+
+/* Faster chapter playthrough: optional full history remains readable when
+   expanded; introductory paragraphs are concise alongside illustrated VN. */
+.full-story-context{margin:15px 0 9px;padding:10px 13px;background:#f5ead8;border:1px solid #c5ae8c;color:#544436}
+.full-story-context summary{cursor:pointer;font:700 12px/1.6 var(--mono);letter-spacing:.035em;color:#8a4936}
+.full-story-context summary:hover{text-decoration:underline}
+.full-story-context summary:focus-visible{outline:3px solid #865442;outline-offset:3px}
+.full-story-context-content{margin-top:12px;border-top:1px solid #d7c6ae;padding-top:10px}
+.full-story-context-content p{margin:0 0 12px}
